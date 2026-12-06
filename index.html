@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trung Viết Phạm</title>
-<meta name="description" content="Trung Viết Phạm, senior software engineer in Ho Chi Minh City. Ten years building React front ends for document, data and logistics platforms.">
+<meta name="description" content="Trung Viết Phạm, senior software engineer in Ho Chi Minh City. Ten years building full-stack web products with React, Node.js, Python and Azure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -37,7 +37,8 @@ nav .me{font-weight:800;text-decoration:none;color:var(--ink);margin-right:auto;
 nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
 nav .links a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 0}
 nav .links a:hover{color:var(--brick)}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:40px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.photo{display:block;width:clamp(150px,17vw,220px);height:auto;aspect-ratio:1;align-self:end;object-fit:cover;object-position:50% 20%;border:2px solid var(--rule);background:var(--panel);box-shadow:10px 10px 0 var(--brick);margin:0 10px 10px 0}
 .hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:800;letter-spacing:-.035em}
 .role{font-size:clamp(19px,2.2vw,24px);font-weight:500;margin-top:14px}
 .role b{color:var(--brick);font-weight:700}
@@ -124,8 +125,9 @@ footer .contact a,footer .contact span{color:var(--bg);border-color:color-mix(in
 footer .contact small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
 footer .contact a:hover{color:var(--brick)}
 .fine{margin-top:40px;font-size:13px;opacity:.65;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1100px) and (min-width:861px){.hero{grid-template-columns:auto minmax(0,1fr)}.hero .contact{grid-column:1/-1}}
 @media(max-width:1000px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills>div:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:860px){.hero,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(3){padding-left:0}.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(3){padding-left:0}.edu{grid-template-columns:minmax(0,1fr)}.photo{width:140px}}
 @media(max-width:600px){nav .links{display:none}.gantt{--lab:96px}.who span{display:none}.who b{font-size:13px}.bar-note{display:none}.proj-mini{grid-template-columns:minmax(0,1fr)}.port{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.skills>div,.skills>div+div{padding-left:0;border-left:0}.tick.odd{display:none}}
 </style>
 </head>
@@ -145,10 +147,11 @@ footer .contact a:hover{color:var(--brick)}
 <header class="band" id="top">
   <div class="wrap">
     <div class="hero">
+      <img class="photo" src="photo.jpg" width="600" height="600" alt="Portrait of Trung Viết Phạm">
       <div>
         <h1>Trung Viết Phạm</h1>
         <p class="role">Senior Software Engineer at <b>MODEC</b>, Ho Chi Minh City</p>
-        <p class="intro">I build React front ends for platforms where people search, review and govern documents and data. Ten years across offshore energy, legal software, logistics, healthcare sales and sport, from a single developer to front-end lead.</p>
+        <p class="intro">I build full-stack web products, from React interfaces to the Python, Node.js and .NET services behind them on Azure and AWS. Ten years across offshore energy, legal software, logistics, healthcare sales and sport, from a single developer to team lead.</p>
       </div>
       <div class="contact" aria-label="Contact links">
         <a href="mailto:trung.the.celestial@gmail.com">Email <small>trung.the.celestial@gmail.com</small></a>
@@ -160,7 +163,7 @@ footer .contact a:hover{color:var(--brick)}
 
     <figure class="chart" style="margin:0">
       <div class="chart-head">
-        <h3>Ten years of shipping front ends</h3>
+        <h3>Ten years of shipping web products</h3>
         <p>Each bar is a role, drawn to scale from 2015 to today.</p>
       </div>
       <div class="gantt" id="gantt"></div>
@@ -183,7 +186,7 @@ footer .contact a:hover{color:var(--brick)}
   <div class="wrap">
     <div class="sec-head">
       <h2>Work experience</h2>
-      <p>Most of my work sits between a React interface and a cloud back end: document search, collaborative editing, data catalogues, delivery tracking and video meetings.</p>
+      <p>My work spans the whole stack, from React interfaces to APIs and cloud services: document search, collaborative editing, data catalogues, delivery tracking and video meetings.</p>
     </div>
     <div id="jobs"></div>
   </div>
@@ -193,7 +196,7 @@ footer .contact a:hover{color:var(--brick)}
   <div class="wrap">
     <div class="sec-head">
       <h2>Selected projects</h2>
-      <p>Products I built or led the front end for. Most are internal or client platforms, so they are described here rather than linked.</p>
+      <p>Products I built, from the interface to the services behind it. Most are internal or client platforms, so they are described here rather than linked.</p>
     </div>
     <div class="port" id="port"></div>
   </div>
@@ -218,7 +221,7 @@ footer .contact a:hover{color:var(--brick)}
   <div class="wrap">
     <div>
       <h2>Let's build something people use every day.</h2>
-      <p>Open to senior front-end and full-stack roles and to freelance work on React, TypeScript and Azure products.</p>
+      <p>Open to senior full-stack roles and freelance work on React, Node.js, Python and Azure products.</p>
     </div>
     <div class="contact">
       <a href="mailto:trung.the.celestial@gmail.com">Email <small>trung.the.celestial@gmail.com</small></a>
@@ -261,7 +264,7 @@ document.getElementById('gantt').innerHTML=
 
 const jobs=[
   {when:'Aug 2023 to now',where:'Ho Chi Minh City',co:'MODEC',role:'Senior Software Engineer',cur:true,
-   text:'Front-end owner across four internal platforms for documents and engineering data, built on React with Python services on Azure.',
+   text:'Full-stack work across four internal platforms for documents and engineering data: React front ends backed by Python and Node.js services on Azure.',
    proj:[['Bing','Search and view documents synced from many sources.'],['Tag Extractor','Extracts tags with regex learning patterns; doubles as a SharePoint-style revision explorer.'],['Codore','Real-time document review and editing for several people at once.'],['Nemo Catalog','Data warehouse front door with metadata and access control.']],
    stack:['React','Python','Node.js','Azure','Airflow']},
   {when:'2023',where:'Ho Chi Minh City',co:'Syncly',role:'Front-End Lead',
