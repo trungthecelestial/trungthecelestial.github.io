@@ -115,15 +115,16 @@ footer .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .band.rec+.band{border-top:0}
 .port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{background:var(--panel);border:2px solid var(--rule);display:flex;flex-direction:column}
-.art{aspect-ratio:4/3;border-bottom:2px solid var(--rule);background:var(--bg);color:var(--ink)}
+.art{height:104px;border-bottom:2px solid var(--rule);background:var(--bg);color:var(--ink)}
 .art svg{display:block;width:100%;height:100%}
 .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .co{font-size:13px;color:var(--mute)}
 .card p{font-size:15px}
 .card .stack-tags{margin-top:auto;padding-top:6px}
 .card.lead .art{background:var(--brick-soft)}
-.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.card.feature .art{aspect-ratio:auto;min-height:240px;border-bottom:0;border-right:2px solid var(--rule)}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:168px minmax(0,1fr)}
+.card.feature .art{height:auto;border-bottom:0;border-right:2px solid var(--rule)}
+.card.feature .art svg{height:126px;position:sticky;top:72px}
 .card.feature .body{padding:24px 28px;justify-content:center}
 .card.feature h3{font-size:30px}
 .card.feature p{font-size:17px;max-width:62ch}
@@ -132,7 +133,7 @@ footer .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .cs dt{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brick);margin-bottom:4px}
 .cs dd{margin:0;font-size:15px}
 @media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.card.feature{grid-template-columns:minmax(0,1fr)}.card.feature .art{aspect-ratio:4/3;min-height:0;border-right:0;border-bottom:2px solid var(--rule)}}
+@media(max-width:600px){.card.feature{grid-template-columns:minmax(0,1fr)}.card.feature .art{height:104px;border-right:0;border-bottom:2px solid var(--rule)}.card.feature .art svg{height:100%;position:static}}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule)}
 .skills>div{padding:20px 20px 4px 0}
 .skills>div+div{padding-left:20px;border-left:1px solid var(--hair)}
