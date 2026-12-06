@@ -98,6 +98,18 @@ footer .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .proj-mini div{background:var(--panel);border:1px solid var(--hair);padding:12px 14px}
 .proj-mini b{display:block}
 .proj-mini span{font-size:14px;color:var(--mute)}
+.rec{background:var(--panel);border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.rec .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.rec blockquote{margin:0;position:relative;padding-top:56px}
+.rec blockquote::before{content:"\201C";position:absolute;top:-28px;left:-6px;font-size:132px;line-height:1;font-weight:800;color:var(--brick)}
+.rec blockquote p{font-size:clamp(24px,3vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.rec cite{display:block;margin-top:22px;font-style:normal;font-weight:700}
+.rec cite span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.rec ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.rec li{padding:16px 0;border-bottom:1px solid var(--hair);font-size:17px}
+.rec li b{display:block;font-size:14px;color:var(--brick);margin-bottom:4px}
+.rec .note{font-size:14px;color:var(--mute);margin-top:14px}
+.band.rec+.band{border-top:0}
 .port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{background:var(--panel);border:2px solid var(--rule);display:flex;flex-direction:column}
 .art{aspect-ratio:4/3;border-bottom:2px solid var(--rule);background:var(--bg);color:var(--ink)}
@@ -132,7 +144,7 @@ footer .contact a:hover{color:var(--brick)}
 .fine{margin-top:40px;font-size:13px;opacity:.65;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:1100px) and (min-width:861px){.hero{grid-template-columns:auto minmax(0,1fr)}.hero .contact{grid-column:1/-1}}
 @media(max-width:1000px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills>div:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:860px){.hero,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(3){padding-left:0}.edu{grid-template-columns:minmax(0,1fr)}.photo{width:140px}}
+@media(max-width:860px){.rec .wrap{grid-template-columns:minmax(0,1fr)}.hero,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(3){padding-left:0}.edu{grid-template-columns:minmax(0,1fr)}.photo{width:140px}}
 @media(max-width:600px){nav .links{display:none}.gantt{--lab:96px}.who span{display:none}.who b{font-size:13px}.bar-note{display:none}.proj-mini{grid-template-columns:minmax(0,1fr)}.port{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.skills>div,.skills>div+div{padding-left:0;border-left:0}.tick.odd{display:none}}
 </style>
 </head>
@@ -142,6 +154,7 @@ footer .contact a:hover{color:var(--brick)}
     <a class="me" href="#top">Trung Viết Phạm</a>
     <div class="links">
       <a href="#experience">Experience</a>
+      <a href="#recommendation">Recommendation</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -195,6 +208,25 @@ footer .contact a:hover{color:var(--brick)}
       <p>My work spans the whole stack, from React interfaces to APIs and cloud services: document search, collaborative editing, data catalogues, delivery tracking and video meetings.</p>
     </div>
     <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band rec" id="recommendation" aria-label="Recommendation">
+  <div class="wrap">
+    <div>
+      <blockquote>
+        <p>Trung's technical prowess in front-end development is nothing short of exceptional.</p>
+      </blockquote>
+      <cite>Stewart Rasmussen<span>CEO, Syncly · Letter of recommendation, July 2023</span></cite>
+    </div>
+    <div>
+      <ul>
+        <li><b>Craft</b>“Trung consistently demonstrated the ability to deliver clean, efficient, and maintainable code.”</li>
+        <li><b>Under pressure</b>“Amidst these challenging circumstances, Trung showcased remarkable resilience and adaptability.”</li>
+        <li><b>Team</b>“His sense of humor and approachability cultivated a warm, collaborative atmosphere within our team.”</li>
+      </ul>
+      <p class="note">The full letter is available on request.</p>
+    </div>
   </div>
 </section>
 
