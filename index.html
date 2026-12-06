@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trung Viết Phạm</title>
+<meta name="description" content="Trung Viết Phạm, senior software engineer in Ho Chi Minh City. Ten years building React front ends for document, data and logistics platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site of a senior front-end engineer: confident, tidy, quietly technical
+   IDEA a project plan on a drafting table: a career laid out as a ruled Gantt chart at true time scale
+   PICTURE the career chart, one row per company, bars sized by real dates, MODEC projects as ticks on the live bar
+   COLOUR stone ground, black ink, brick red for the current role and links, white panels; warm near-black at night
+   TYPE Be Vietnam Pro 800 for display (made for Vietnamese diacritics) + Be Vietnam Pro 400 for text
+   LAYOUT name and intro across the top with contact links on the right, chart full width beneath; phone stacks name, chart, links */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141414,#eeeae4);--mute:light-dark(#5b5750,#a8a198);--panel:light-dark(#ffffff,#221f1c);--rule:light-dark(#141414,#eeeae4);--hair:light-dark(#cbc6be,#3a3530);--brick:light-dark(#c8371e,#ec5f43);--brick-soft:light-dark(#f3d6cf,#4a2219);--bar:light-dark(#141414,#d8d2c9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brick);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:2px solid var(--rule)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:60px}
+nav .me{font-weight:800;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 0}
+nav .links a:hover{color:var(--brick)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:40px}
+.hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:800;letter-spacing:-.035em}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:500;margin-top:14px}
+.role b{color:var(--brick);font-weight:700}
+.intro{max-width:62ch;margin-top:18px;color:var(--mute);font-size:17px}
+.contact{display:grid;gap:0;border-top:2px solid var(--rule)}
+.contact a,.contact span{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);color:var(--ink);text-decoration:none;font-weight:500}
+.contact a:hover{color:var(--brick)}
+.contact small{color:var(--mute);font-size:14px;font-weight:400;overflow-wrap:anywhere;text-align:right}
+.chart{background:var(--panel);border:2px solid var(--rule);padding:20px clamp(14px,2.4vw,28px) 22px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
+.chart-head p{color:var(--mute);font-size:14px}
+.gantt{--lab:190px;position:relative}
+.axis,.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center}
+.axis .track{height:26px;border-bottom:2px solid var(--rule)}
+.tick{position:absolute;bottom:4px;font-size:13px;color:var(--mute);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.grid{position:absolute;top:26px;bottom:0;left:var(--lab);right:0;pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--hair)}
+.row{min-height:58px;border-bottom:1px solid var(--hair)}
+.row:last-child{border-bottom:0}
+.who{padding-right:14px;line-height:1.25}
+.who b{display:block;font-size:15px}
+.who span{font-size:13px;color:var(--mute)}
+.track{position:relative;height:100%}
+.bar{position:absolute;top:50%;height:18px;margin-top:-9px;background:var(--bar);min-width:6px;border-radius:2px}
+.bar.now{background:var(--brick);border-radius:2px 0 0 2px}
+.bar.now::after{content:"";position:absolute;right:-9px;top:0;border:9px solid transparent;border-left-color:var(--brick);border-right:0}
+.pin{position:absolute;top:50%;width:2px;height:28px;margin-top:-14px;background:var(--panel)}
+.bar-note{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);white-space:nowrap;padding-left:8px}
+.legend{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule);margin-top:40px}
+.figs div{padding:16px 16px 0 0;border-right:1px solid var(--hair)}
+.figs div+div{padding-left:16px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 56px;align-items:end;margin-bottom:36px}
+.sec-head p{color:var(--mute);max-width:60ch}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--hair)}
+.job:first-of-type{border-top:2px solid var(--rule)}
+.when{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.where{font-size:14px;color:var(--mute)}
+.job h3 span{font-weight:500;color:var(--mute)}
+.job h3 .cur{color:var(--brick);font-size:13px;font-weight:700;margin-left:8px;letter-spacing:0;vertical-align:3px}
+.job p,.job ul{margin-top:10px;max-width:72ch}
+.job ul{padding-left:20px}
+.job li{margin-top:6px}
+.job li::marker{color:var(--brick)}
+.stack-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stack-tags span{font-size:13px;padding:3px 9px;border:1px solid var(--hair);border-radius:3px;background:var(--panel)}
+.proj-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.proj-mini div{background:var(--panel);border:1px solid var(--hair);padding:12px 14px}
+.proj-mini b{display:block}
+.proj-mini span{font-size:14px;color:var(--mute)}
+.port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:2px solid var(--rule);display:flex;flex-direction:column}
+.art{aspect-ratio:4/3;border-bottom:2px solid var(--rule);background:var(--bg);color:var(--ink)}
+.art svg{display:block;width:100%;height:100%}
+.card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .co{font-size:13px;color:var(--mute)}
+.card p{font-size:15px}
+.card .stack-tags{margin-top:auto;padding-top:6px}
+.card.lead .art{background:var(--brick-soft)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule)}
+.skills>div{padding:20px 20px 4px 0}
+.skills>div+div{padding-left:20px;border-left:1px solid var(--hair)}
+.skills h3{font-size:17px;margin-bottom:10px}
+.skills ul{list-style:none;padding:0;margin:0}
+.skills li{padding:6px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.edu div{background:var(--panel);border:2px solid var(--rule);padding:18px 20px}
+.edu span{font-size:13px;color:var(--mute);display:block;margin-bottom:6px}
+.edu b{display:block;font-size:17px}
+.edu p{font-size:15px;color:var(--mute);margin-top:4px}
+.dots{display:inline-flex;gap:5px;margin-top:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.dots i.off{background:var(--hair)}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+footer h2{font-size:clamp(34px,5vw,60px)}
+footer p{margin-top:14px;max-width:48ch;opacity:.8}
+footer .contact{border-color:var(--bg)}
+footer .contact a,footer .contact span{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+footer .contact small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+footer .contact a:hover{color:var(--brick)}
+.fine{margin-top:40px;font-size:13px;opacity:.65;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1000px){.port{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills>div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:860px){.hero,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(3){padding-left:0}.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.gantt{--lab:96px}.who span{display:none}.who b{font-size:13px}.bar-note{display:none}.proj-mini{grid-template-columns:minmax(0,1fr)}.port{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.skills>div,.skills>div+div{padding-left:0;border-left:0}.tick.odd{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="me" href="#top">Trung Viết Phạm</a>
+    <div class="links">
+      <a href="#experience">Experience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Trung Viết Phạm</h1>
+        <p class="role">Senior Software Engineer at <b>MODEC</b>, Ho Chi Minh City</p>
+        <p class="intro">I build React front ends for platforms where people search, review and govern documents and data. Ten years across offshore energy, legal software, logistics, healthcare sales and sport, from a single developer to front-end lead.</p>
+      </div>
+      <div class="contact" aria-label="Contact links">
+        <a href="mailto:trung.the.celestial@gmail.com">Email <small>trung.the.celestial@gmail.com</small></a>
+        <a href="https://www.linkedin.com/in/trung-the-celestial" rel="noopener">LinkedIn <small>in/trung-the-celestial</small></a>
+        <a href="https://github.com/trungthecelestial" rel="noopener">GitHub <small>trungthecelestial</small></a>
+        <span>Based in <small>Ho Chi Minh City, Vietnam</small></span>
+      </div>
+    </div>
+
+    <figure class="chart" style="margin:0">
+      <div class="chart-head">
+        <h3>Ten years of shipping front ends</h3>
+        <p>Each bar is a role, drawn to scale from 2015 to today.</p>
+      </div>
+      <div class="gantt" id="gantt"></div>
+      <div class="legend">
+        <span><i style="background:var(--brick)"></i>Current role (white marks: Bing, Tag Extractor, Codore, Nemo Catalog)</span>
+        <span><i style="background:var(--bar)"></i>Previous roles</span>
+      </div>
+    </figure>
+
+    <div class="figs">
+      <div><b>10+ yrs</b><span>building for the web since 2015</span></div>
+      <div><b>6</b><span>companies, two as front-end lead</span></div>
+      <div><b>40%</b><span>dev time saved by moving NFQ to a Turborepo monorepo</span></div>
+      <div><b>0</b><span>incidents in the Node 14 to 16 upgrade</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Work experience</h2>
+      <p>Most of my work sits between a React interface and a cloud back end: document search, collaborative editing, data catalogues, delivery tracking and video meetings.</p>
+    </div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected projects</h2>
+      <p>Products I built or led the front end for. Most are internal or client platforms, so they are described here rather than linked.</p>
+    </div>
+    <div class="port" id="port"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skills and tools</h2>
+      <p>Everything here has shipped in production on at least one of the projects above.</p>
+    </div>
+    <div class="skills" id="skl"></div>
+    <div class="edu">
+      <div><span>Education, 2011 to 2015</span><b>BSc in Information Technology</b><p>University of Finance &amp; Marketing, Ho Chi Minh City</p></div>
+      <div><span>Languages</span><b>English</b><p>Professional working proficiency</p><span class="dots" aria-label="4 of 5"><i></i><i></i><i></i><i></i><i class="off"></i></span></div>
+      <div><span>References</span><b>Available on request</b><p>Including the founders of Syncly and the CEO of Nordic Coder.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something people use every day.</h2>
+      <p>Open to senior front-end and full-stack roles and to freelance work on React, TypeScript and Azure products.</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:trung.the.celestial@gmail.com">Email <small>trung.the.celestial@gmail.com</small></a>
+      <a href="https://www.linkedin.com/in/trung-the-celestial" rel="noopener">LinkedIn <small>in/trung-the-celestial</small></a>
+      <a href="https://github.com/trungthecelestial" rel="noopener">GitHub <small>trungthecelestial</small></a>
+    </div>
+  </div>
+  <div class="wrap fine"><span>© 2026 Trung Viết Phạm</span><span>Ho Chi Minh City, Vietnam</span></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags=a=>'<div class="stack-tags">'+a.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
+
+// Career rows. Yojee and Syncly are listed only as "2023" on the CV, so their months are placed in CV order before MODEC.
+const now=new Date();
+const T0=2015, T1=now.getFullYear()+(now.getMonth()+now.getDate()/32)/12;
+const ym=(y,m)=>y+(m-1)/12;
+const rows=[
+  {co:'Asia Plus',role:'Web developer',a:ym(2015,1),b:ym(2016,1)},
+  {co:'IncepIT',role:'Front-end lead',a:ym(2016,1),b:ym(2020,12)},
+  {co:'NFQ',role:'Senior front-end',a:ym(2021,10),b:ym(2023,1)},
+  {co:'Yojee',role:'Senior web dev',a:ym(2023,1),b:ym(2023,4)},
+  {co:'Syncly',role:'Front-end lead',a:ym(2023,4),b:ym(2023,8)},
+  {co:'MODEC',role:'Senior engineer',a:ym(2023,8),b:T1,now:true}
+];
+const pct=x=>((x-T0)/(T1-T0)*100).toFixed(2)+'%';
+const years=[];for(let y=T0;y<=Math.floor(T1);y++)years.push(y);
+const pins=[ym(2024,1),ym(2024,9),ym(2025,5),ym(2026,1)];
+document.getElementById('gantt').innerHTML=
+  '<div class="axis"><span></span><div class="track">'+years.map((y,i)=>'<span class="tick'+(i%2?' odd':'')+'" style="left:'+pct(y)+'">'+y+'</span>').join('')+'</div></div>'+
+  '<div class="grid">'+years.map(y=>'<i style="left:'+pct(y)+'"></i>').join('')+'</div>'+
+  rows.map(r=>{
+    const w=((r.b-r.a)/(T1-T0)*100);
+    const note=r.now?'':'<span class="bar-note" style="left:'+pct(r.b)+'">'+(r.b-r.a<1?Math.round((r.b-r.a)*12)+' mo':Math.round(r.b-r.a)+' yr'+(Math.round(r.b-r.a)>1?'s':''))+'</span>';
+    const p=r.now?pins.filter(x=>x>r.a&&x<r.b).map(x=>'<i class="pin" style="left:'+pct(x)+'"></i>').join(''):'';
+    return '<div class="row"><div class="who"><b>'+esc(r.co)+'</b><span>'+esc(r.role)+'</span></div><div class="track"><div class="bar'+(r.now?' now':'')+'" style="left:'+pct(r.a)+';width:'+w.toFixed(2)+'%"></div>'+p+note+'</div></div>';
+  }).reverse().join('');
+
+const jobs=[
+  {when:'Aug 2023 to now',where:'Ho Chi Minh City',co:'MODEC',role:'Senior Software Engineer',cur:true,
+   text:'Front-end owner across four internal platforms for documents and engineering data, built on React with Python services on Azure.',
+   proj:[['Bing','Search and view documents synced from many sources.'],['Tag Extractor','Extracts tags with regex learning patterns; doubles as a SharePoint-style revision explorer.'],['Codore','Real-time document review and editing for several people at once.'],['Nemo Catalog','Data warehouse front door with metadata and access control.']],
+   stack:['React','Python','Node.js','Azure','Airflow']},
+  {when:'2023',where:'Ho Chi Minh City',co:'Syncly',role:'Front-End Lead',
+   text:'Syncly keeps documents in step across SharePoint, OneDrive and other sources. I worked directly with the founders to rebuild the app so it met SOC 2 requirements for selling into legal software supply chains.',
+   stack:['React','.NET','Azure','SOC 2']},
+  {when:'2023',where:'Ho Chi Minh City',co:'Yojee',role:'Senior Web Developer',
+   text:'Built features and maintained a logistics platform that tracks deliveries from single parcels to freight containers. Helped the CTO roll out a new development process and integrate Codecov and Datadog.',
+   stack:['React','React Native','Elixir','Codecov','Datadog']},
+  {when:'Oct 2021 to Dec 2022',where:'Ho Chi Minh City',co:'NFQ',role:'Senior Front-End Developer',
+   text:'yRoom, a video conferencing app for sales reps meeting healthcare professionals, and Interact, which merged yRoom with the CRM to cover a rep’s whole day. Team of 13: PM, tech lead, PO, four designers, three front-end and two back-end developers.',
+   list:['Introduced a Turborepo monorepo that cut development time by roughly 40%.','Brought in TypeScript, reducing unexpected crashes by 5%.','Upgraded the code base from Node 14 to Node 16 with no incidents.','Sped up PR checks by improving the GitHub Actions CI/CD pipeline.','Reviewed pull requests and coached developers on code style.','Wrote unit and integration tests with Jest, Vitest and Cypress.'],
+   stack:['React','TypeScript','Material UI','Node.js','WebSocket','GraphQL','Relay','AWS','Turborepo','Vite','Cypress']},
+  {when:'2016 to 2020',where:'Ho Chi Minh City',co:'IncepIT',role:'Front-End Lead',
+   text:'Led the front end of GOLFTEC Clubhouse, where golfers buy credit, book lessons and challenge players at GOLFTEC centres worldwide. Team of six with a lead/PO, QA and two developers on each side.',
+   list:['Built several versions of the Clubhouse site in React and Redux, with Magento StoreFront e-commerce.','Shipped Android and iOS apps from the web app with Cordova.','Introduced TypeScript and React Hooks, and trained new team members.','Used Firebase insight to target browsers and devices, improving cross-browser support, accessibility and responsiveness.','Took part in system architecture and wrote the team’s style guidelines.'],
+   stack:['React','Redux','Chakra UI','Cordova','GraphQL','AWS','Jenkins','Magento']},
+  {when:'2015',where:'Ho Chi Minh City',co:'Asia Plus',role:'Web Developer',
+   text:'Built features and fixed bugs on Q&Me, the company’s core online research product.',
+   stack:['React','React Native','PHP']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>
+  '<article class="job"><div><div class="when">'+esc(j.when)+'</div><div class="where">'+esc(j.where)+'</div></div><div>'+
+  '<h3>'+esc(j.co)+' <span>· '+esc(j.role)+'</span>'+(j.cur?'<span class="cur">Current</span>':'')+'</h3>'+
+  '<p>'+esc(j.text)+'</p>'+
+  (j.proj?'<div class="proj-mini">'+j.proj.map(p=>'<div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>').join('')+'</div>':'')+
+  (j.list?'<ul>'+j.list.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+
+  tags(j.stack)+'</div></article>').join('');
+
+// One-ink drawings, one per project, on a 160x120 board.
+const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const R='var(--brick)';
+const art={
+  search:'<rect x="30" y="22" width="62" height="78" rx="3" '+S+'/><path d="M42 40h38M42 52h38M42 64h24" '+S+'/><circle cx="104" cy="74" r="20" fill="var(--panel)" stroke="'+R+'" stroke-width="5"/><path d="M118 88l16 16" stroke="'+R+'" stroke-width="7" stroke-linecap="round"/>',
+  tag:'<rect x="24" y="30" width="54" height="68" rx="3" '+S+'/><rect x="34" y="22" width="54" height="68" rx="3" fill="var(--bg)" '+S+'/><path d="M46 42h30M46 54h30M46 66h18" '+S+'/><path d="M96 50h26l16 16-16 16H96z" fill="'+R+'"/><circle cx="106" cy="66" r="4" fill="var(--panel)"/>',
+  coedit:'<rect x="34" y="20" width="92" height="82" rx="3" '+S+'/><path d="M48 38h64M48 52h40M48 66h56M48 80h30" '+S+'/><path d="M88 46v14" stroke="'+R+'" stroke-width="4"/><rect x="88" y="40" width="22" height="9" fill="'+R+'"/><path d="M104 60v14" stroke="currentColor" stroke-width="4"/><rect x="104" y="54" width="18" height="9" fill="currentColor"/>',
+  catalog:'<ellipse cx="62" cy="34" rx="30" ry="10" '+S+'/><path d="M32 34v50c0 6 13 10 30 10s30-4 30-10V34M32 59c0 6 13 10 30 10s30-4 30-10" '+S+'/><rect x="98" y="60" width="32" height="26" rx="3" fill="'+R+'"/><path d="M104 60v-8a10 10 0 0 1 20 0v8" fill="none" stroke="'+R+'" stroke-width="5"/>',
+  sync:'<rect x="18" y="38" width="40" height="50" rx="3" '+S+'/><rect x="102" y="38" width="40" height="50" rx="3" '+S+'/><path d="M66 52h28l-8-8M94 74H66l8 8" fill="none" stroke="'+R+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  ship:'<rect x="20" y="58" width="64" height="30" '+S+'/><path d="M84 66h22l14 14v8H84z" '+S+'/><circle cx="40" cy="94" r="8" fill="var(--panel)" '+S+'/><circle cx="104" cy="94" r="8" fill="var(--panel)" '+S+'/><path d="M118 22c-10 0-17 7-17 16 0 12 17 26 17 26s17-14 17-26c0-9-7-16-17-16z" fill="'+R+'"/><circle cx="118" cy="38" r="6" fill="var(--panel)"/>',
+  meet:'<rect x="18" y="24" width="58" height="44" rx="3" '+S+'/><rect x="84" y="24" width="58" height="44" rx="3" '+S+'/><circle cx="47" cy="40" r="8" '+S+'/><path d="M33 66c2-9 8-13 14-13s12 4 14 13" '+S+'/><circle cx="113" cy="40" r="8" fill="'+R+'"/><path d="M99 66c2-9 8-13 14-13s12 4 14 13z" fill="'+R+'"/><rect x="56" y="80" width="48" height="18" rx="9" '+S+'/><circle cx="72" cy="89" r="3" fill="currentColor"/><circle cx="88" cy="89" r="3" fill="'+R+'"/>',
+  golf:'<path d="M14 98c30-12 100-12 132 0" '+S+'/><path d="M84 96V24" '+S+'/><path d="M86 24l34 11-34 11z" fill="'+R+'"/><ellipse cx="84" cy="97" rx="10" ry="3" fill="currentColor"/><circle cx="40" cy="88" r="6" fill="var(--panel)" '+S+'/>',
+  survey:'<rect x="34" y="18" width="92" height="86" rx="3" '+S+'/><circle cx="52" cy="40" r="6" '+S+'/><circle cx="52" cy="62" r="6" fill="'+R+'" stroke="'+R+'" stroke-width="3"/><circle cx="52" cy="84" r="6" '+S+'/><path d="M68 40h40M68 62h48M68 84h32" '+S+'/>'
+};
+const port=[
+  {k:'search',n:'Bing',co:'MODEC · 2023 to now',d:'Document search platform that syncs many sources into one place to find and view files.',s:['React','Python','Azure'],lead:1},
+  {k:'coedit',n:'Codore',co:'MODEC',d:'Document review and editing where several people work on the same file at once.',s:['React','Node.js','Python','Azure'],lead:1},
+  {k:'tag',n:'Tag Extractor',co:'MODEC',d:'Pulls tags from documents with regex learning patterns and browses revisions like SharePoint.',s:['React','Python','Azure']},
+  {k:'catalog',n:'Nemo Catalog',co:'MODEC',d:'Front door to the data warehouse, with metadata and access control for each dataset.',s:['React','Python','Airflow','Azure']},
+  {k:'sync',n:'Syncly',co:'Syncly · 2023',d:'Document sync across SharePoint and OneDrive, rebuilt to meet SOC 2 for legal clients.',s:['React','.NET','Azure']},
+  {k:'meet',n:'yRoom and Interact',co:'NFQ · 2021 to 2022',d:'Video meetings and CRM for sales reps working with healthcare professionals.',s:['React','TypeScript','GraphQL','AWS']},
+  {k:'golf',n:'GOLFTEC Clubhouse',co:'IncepIT · 2016 to 2020',d:'Member site and mobile apps for booking lessons, buying credit and challenging other golfers.',s:['React','Redux','Cordova','Magento']},
+  {k:'ship',n:'Yojee platform',co:'Yojee · 2023',d:'Delivery tracking from parcels to freight containers, with Codecov and Datadog wired in.',s:['React','React Native','Elixir']}
+];
+document.getElementById('port').innerHTML=port.map(p=>
+  '<article class="card'+(p.lead?' lead':'')+'"><div class="art"><svg viewBox="0 0 160 120" role="img" aria-label="'+esc(p.n)+' illustration">'+art[p.k]+'</svg></div>'+
+  '<div class="body"><span class="co">'+esc(p.co)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p>'+tags(p.s)+'</div></article>').join('');
+
+const skl=[
+  ['Front end',['React and React Hooks','TypeScript','Redux, Relay','Material UI, Chakra UI','React Native, Cordova']],
+  ['Back end and data',['Node.js','Python','.NET, Elixir, PHP','REST and GraphQL','WebSocket, Airflow']],
+  ['Cloud and delivery',['Azure','AWS','GitHub Actions, Jenkins','Turborepo, Vite','Codecov, Datadog, Firebase']],
+  ['Quality and leadership',['Jest, Vitest, Cypress','Code review and mentoring','SOC 2 compliance work','Architecture and requirements','Style guides and docs']]
+];
+document.getElementById('skl').innerHTML=skl.map(g=>'<div><h3>'+esc(g[0])+'</h3><ul>'+g[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+}
+</script>
+</body>
+</html>
