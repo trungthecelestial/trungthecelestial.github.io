@@ -194,7 +194,7 @@ footer .contact a:hover{color:var(--brick)}
 
     <div class="figs">
       <div><b>10+ yrs</b><span>building for the web since 2015</span></div>
-      <div><b>6</b><span>companies, two as front-end lead</span></div>
+      <div><b>7</b><span>companies, two as front-end lead</span></div>
       <div><b>40%</b><span>dev time saved by moving NFQ to a Turborepo monorepo</span></div>
       <div><b>0</b><span>incidents in the Node 14 to 16 upgrade</span></div>
     </div>
@@ -277,13 +277,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tags=a=>'<div class="stack-tags">'+a.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
 
 // Career rows by whole calendar year: a bar from a to b covers years a through b-1.
-// The three 2023 roles share that year in order, so they are split across it.
+// The roles that share 2017, and those that share 2023, follow each other in order, so each year is split between them.
 const now=new Date();
 const T0=2015, T1=now.getFullYear()+(now.getMonth()+now.getDate()/32)/12;
 const ym=(y,m)=>y+(m-1)/12;
 const rows=[
-  {co:'Asia Plus',role:'Web developer',a:2015,b:2016,lab:'2015'},
-  {co:'IncepIT',role:'Front-end lead',a:2016,b:2021,lab:'2016–2020'},
+  {co:'Fujinet JSC',role:'Software developer',a:2015,b:ym(2017,3),lab:'2015–2017'},
+  {co:'Asia Plus',role:'Web developer',a:ym(2017,3),b:ym(2017,7),lab:'2017'},
+  {co:'IncepIT',role:'Front-end lead',a:ym(2017,7),b:2021,lab:'2017–2020'},
   {co:'NFQ',role:'Senior front-end',a:2021,b:2023,lab:'2021–2022'},
   {co:'Yojee',role:'Senior web dev',a:ym(2023,1),b:ym(2023,4),lab:'2023'},
   {co:'Syncly',role:'Front-end lead',a:ym(2023,4),b:ym(2023,8),lab:'2023'},
@@ -317,21 +318,22 @@ const jobs=[
    text:'yRoom, a video conferencing app for sales reps meeting healthcare professionals, and Interact, which merged yRoom with the CRM to cover a rep’s whole day. Team of 13: PM, tech lead, PO, four designers, three front-end and two back-end developers.',
    list:['Introduced a Turborepo monorepo that cut development time by roughly 40%.','Brought in TypeScript, reducing unexpected crashes by 5%.','Upgraded the code base from Node 14 to Node 16 with no incidents.','Sped up PR checks by improving the GitHub Actions CI/CD pipeline.','Reviewed pull requests and coached developers on code style.','Wrote unit and integration tests with Jest, Vitest and Cypress.'],
    stack:['React','TypeScript','Material UI','Node.js','WebSocket','GraphQL','Relay','AWS','Turborepo','Vite','Cypress']},
-  {when:'2016 to 2020',where:'Ho Chi Minh City',co:'IncepIT',role:'Front-End Lead',
+  {when:'2017 to 2020',where:'Ho Chi Minh City',co:'IncepIT',role:'Front-End Lead',
    text:'Led the front end of GOLFTEC Clubhouse, where golfers buy credit, book lessons and challenge players at GOLFTEC centres worldwide. Team of six with a lead/PO, QA and two developers on each side.',
    list:['Built several versions of the Clubhouse site in React and Redux, with Magento StoreFront e-commerce.','Shipped Android and iOS apps from the web app with Cordova.','Introduced TypeScript and React Hooks, and trained new team members.','Used Firebase insight to target browsers and devices, improving cross-browser support, accessibility and responsiveness.','Took part in system architecture and wrote the team’s style guidelines.'],
    stack:['React','Redux','Chakra UI','Cordova','GraphQL','AWS','Jenkins','Magento']},
-  {when:'2015',where:'Ho Chi Minh City',co:'Asia Plus',role:'Web Developer',
+  {when:'2017',where:'Ho Chi Minh City',co:'Asia Plus',role:'Web Developer',
    text:'Built features and fixed bugs on Q&Me, the company’s core online research product.',
-   stack:['React','React Native','PHP']}
+   stack:['React','React Native','PHP']},
+  {when:'2015 to 2017',co:'Fujinet JSC',role:'Software Developer'}
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>
-  '<article class="job"><div><div class="when">'+esc(j.when)+'</div><div class="where">'+esc(j.where)+'</div></div><div>'+
+  '<article class="job"><div><div class="when">'+esc(j.when)+'</div>'+(j.where?'<div class="where">'+esc(j.where)+'</div>':'')+'</div><div>'+
   '<h3>'+esc(j.co)+' <span>· '+esc(j.role)+'</span>'+(j.cur?'<span class="cur">Current</span>':'')+'</h3>'+
-  '<p>'+esc(j.text)+'</p>'+
+  (j.text?'<p>'+esc(j.text)+'</p>':'')+
   (j.proj?'<div class="proj-mini">'+j.proj.map(p=>'<div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>').join('')+'</div>':'')+
   (j.list?'<ul>'+j.list.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+
-  tags(j.stack)+'</div></article>').join('');
+  (j.stack?tags(j.stack):'')+'</div></article>').join('');
 
 // One-ink drawings, one per project, on a 160x120 board.
 const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
@@ -354,7 +356,7 @@ const port=[
   {k:'catalog',n:'Nemo Catalog',co:'MODEC',d:'Front door to the data warehouse, with metadata and access control for each dataset.',s:['React','Python','Airflow','Azure']},
   {k:'sync',n:'Syncly',co:'Syncly · 2023',d:'Document sync across SharePoint and OneDrive, rebuilt to meet SOC 2 for legal clients.',s:['React','.NET','Azure']},
   {k:'meet',n:'yRoom and Interact',co:'NFQ · 2021 to 2022',d:'Video meetings and CRM for sales reps working with healthcare professionals.',s:['React','TypeScript','GraphQL','AWS']},
-  {k:'golf',n:'GOLFTEC Clubhouse',co:'IncepIT · 2016 to 2020',d:'Member site and mobile apps for booking lessons, buying credit and challenging other golfers.',s:['React','Redux','Cordova','Magento']},
+  {k:'golf',n:'GOLFTEC Clubhouse',co:'IncepIT · 2017 to 2020',d:'Member site and mobile apps for booking lessons, buying credit and challenging other golfers.',s:['React','Redux','Cordova','Magento']},
   {k:'ship',n:'Yojee platform',co:'Yojee · 2023',d:'Delivery tracking from parcels to freight containers, with Codecov and Datadog wired in.',s:['React','React Native','Elixir']}
 ];
 document.getElementById('port').innerHTML=port.map(p=>
