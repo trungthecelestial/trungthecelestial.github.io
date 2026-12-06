@@ -374,10 +374,10 @@ document.getElementById('port').innerHTML=port.map(p=>
   '<div class="body"><span class="co">'+esc(p.co)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p>'+tags(p.s)+'</div></article>').join('');
 
 const skl=[
-  ['Front end',['React and React Hooks','TypeScript','Redux, Relay','Material UI, Chakra UI','React Native, Cordova']],
-  ['Back end and data',['Node.js','Python','.NET, Elixir, PHP','REST and GraphQL','WebSocket, Airflow']],
-  ['Cloud and delivery',['Azure','AWS','GitHub Actions, Jenkins','Turborepo, Vite','Codecov, Datadog, Firebase']],
-  ['Quality and leadership',['Jest, Vitest, Cypress','Code review and mentoring','SOC 2 compliance work','Architecture and requirements','Style guides and docs']]
+  ['Front end',['React and React Hooks','TypeScript','TanStack Router and Query','Redux, Relay','Material UI, Chakra UI','AI chat interfaces (RAG)','Rsbuild, Vite','React Native, Cordova']],
+  ['Back end and data',['Node.js','Python','.NET, Elixir, PHP','REST and GraphQL','WebSocket','Airflow','ERP systems (Super Cocktail)','Document platforms and search']],
+  ['Cloud and delivery',['Azure Static Web Apps and App Service','AWS','Terraform','Microsoft Entra ID, MSAL','GitHub Actions, Jenkins','Turborepo','Application Insights, Datadog','Codecov, Firebase']],
+  ['Quality and leadership',['Jest, Vitest, Cypress','ESLint, Prettier, Husky','Code review and mentoring','SOC 2 compliance work','Architecture and requirements','Style guides and docs','Front-end lead at IncepIT and Syncly','Working with founders and CTOs']]
 ];
 document.getElementById('skl').innerHTML=skl.map(g=>'<div><h3>'+esc(g[0])+'</h3><ul>'+g[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
 }
