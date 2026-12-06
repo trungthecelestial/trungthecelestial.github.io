@@ -119,6 +119,12 @@ footer .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .card p{font-size:15px}
 .card .stack-tags{margin-top:auto;padding-top:6px}
 .card.lead .art{background:var(--brick-soft)}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.card.feature .art{aspect-ratio:auto;min-height:240px;border-bottom:0;border-right:2px solid var(--rule)}
+.card.feature .body{padding:24px 28px;justify-content:center}
+.card.feature h3{font-size:30px}
+.card.feature p{font-size:17px;max-width:62ch}
+@media(max-width:600px){.card.feature{grid-template-columns:minmax(0,1fr)}.card.feature .art{aspect-ratio:4/3;min-height:0;border-right:0;border-bottom:2px solid var(--rule)}}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule)}
 .skills>div{padding:20px 20px 4px 0}
 .skills>div+div{padding-left:20px;border-left:1px solid var(--hair)}
@@ -196,7 +202,7 @@ footer .contact a:hover{color:var(--brick)}
       <div><b>10+ yrs</b><span>building for the web since 2015</span></div>
       <div><b>7</b><span>companies, two as front-end lead</span></div>
       <div><b>4</b><span>countries: products for companies in Japan, Australia, the US and Singapore</span></div>
-      <div><b>4</b><span>enterprise platforms at MODEC: search, tagging, co-editing, data catalogue</span></div>
+      <div><b>5</b><span>enterprise platforms at MODEC, from document search to AI chat</span></div>
     </div>
   </div>
 </header>
@@ -305,9 +311,9 @@ document.getElementById('gantt').innerHTML=
 
 const jobs=[
   {when:'2023 to now',where:'Ho Chi Minh City',co:'MODEC',role:'Senior Software Engineer',cur:true,
-   text:'Full-stack work across four internal platforms for documents and engineering data: React front ends backed by Python and Node.js services on Azure.',
-   proj:[['Bing','Search and view documents synced from many sources.'],['Tag Extractor','Extracts tags with regex learning patterns; doubles as a SharePoint-style revision explorer.'],['Codore','Real-time document review and editing for several people at once.'],['Nemo Catalog','Data warehouse front door with metadata and access control.']],
-   stack:['React','Python','Node.js','Azure','Airflow']},
+   text:'Full-stack work across five internal platforms for documents, engineering data and AI: React front ends backed by Python and Node.js services on Azure.',
+   proj:[['mimmit','AI assistant that answers questions over FPSO project documents using RAG. I build the React front end and work on its Azure infrastructure.'],['Bing','Search and view documents synced from many sources.'],['Tag Extractor','Extracts tags with regex learning patterns; doubles as a SharePoint-style revision explorer.'],['Codore','Real-time document review and editing for several people at once.'],['Nemo Catalog','Data warehouse front door with metadata and access control.']],
+   stack:['React','TypeScript','Python','Node.js','Azure','Terraform','Airflow','RAG']},
   {when:'2023',where:'Ho Chi Minh City',co:'Syncly',role:'Front-End Lead',
    text:'Syncly keeps documents in step across SharePoint, OneDrive and other sources. I worked directly with the founders to rebuild the app so it met SOC 2 requirements for selling into legal software supply chains.',
    stack:['React','.NET','Azure','SOC 2']},
@@ -341,6 +347,7 @@ document.getElementById('jobs').innerHTML=jobs.map(j=>
 const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
 const R='var(--brick)';
 const art={
+  chat:'<rect x="14" y="30" width="44" height="58" rx="3" '+S+'/><rect x="22" y="22" width="44" height="58" rx="3" fill="var(--bg)" '+S+'/><path d="M31 38h26M31 48h26M31 58h16" '+S+'/><path d="M76 56c0-8 6-14 14-14h40c8 0 14 6 14 14v8c0 8-6 14-14 14H96l-12 10v-10c-5-2-8-7-8-14z" fill="'+R+'"/><path d="M90 58h40M90 66h26" stroke="var(--panel)" stroke-width="4" stroke-linecap="round"/><path d="M84 26h34c6 0 10 4 10 10v2H94c-6 0-10-4-10-10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M66 50h8" '+S+' stroke-dasharray="2 5"/>',
   search:'<rect x="30" y="22" width="62" height="78" rx="3" '+S+'/><path d="M42 40h38M42 52h38M42 64h24" '+S+'/><circle cx="104" cy="74" r="20" fill="var(--panel)" stroke="'+R+'" stroke-width="5"/><path d="M118 88l16 16" stroke="'+R+'" stroke-width="7" stroke-linecap="round"/>',
   tag:'<rect x="24" y="30" width="54" height="68" rx="3" '+S+'/><rect x="34" y="22" width="54" height="68" rx="3" fill="var(--bg)" '+S+'/><path d="M46 42h30M46 54h30M46 66h18" '+S+'/><path d="M96 50h26l16 16-16 16H96z" fill="'+R+'"/><circle cx="106" cy="66" r="4" fill="var(--panel)"/>',
   coedit:'<rect x="34" y="20" width="92" height="82" rx="3" '+S+'/><path d="M48 38h64M48 52h40M48 66h56M48 80h30" '+S+'/><path d="M88 46v14" stroke="'+R+'" stroke-width="4"/><rect x="88" y="40" width="22" height="9" fill="'+R+'"/><path d="M104 60v14" stroke="currentColor" stroke-width="4"/><rect x="104" y="54" width="18" height="9" fill="currentColor"/>',
@@ -352,6 +359,7 @@ const art={
   survey:'<rect x="34" y="18" width="92" height="86" rx="3" '+S+'/><circle cx="52" cy="40" r="6" '+S+'/><circle cx="52" cy="62" r="6" fill="'+R+'" stroke="'+R+'" stroke-width="3"/><circle cx="52" cy="84" r="6" '+S+'/><path d="M68 40h40M68 62h48M68 84h32" '+S+'/>'
 };
 const port=[
+  {k:'chat',n:'mimmit',co:'MODEC · 2025 to now',d:'AI assistant for FPSO project teams. People upload project documents and ask questions in chat; answers come from those documents through retrieval-augmented generation on Azure AI Search and OpenAI models. I build the React single-page app (TanStack Router and Query, Microsoft Entra sign-in) and work on the Terraform infrastructure behind it.',s:['React','TypeScript','TanStack','MSAL','Azure','Terraform','RAG'],feature:1},
   {k:'search',n:'Bing',co:'MODEC · 2023 to now',d:'Document search platform that syncs many sources into one place to find and view files.',s:['React','Python','Azure'],lead:1},
   {k:'coedit',n:'Codore',co:'MODEC',d:'Document review and editing where several people work on the same file at once.',s:['React','Node.js','Python','Azure'],lead:1},
   {k:'tag',n:'Tag Extractor',co:'MODEC',d:'Pulls tags from documents with regex learning patterns and browses revisions like SharePoint.',s:['React','Python','Azure']},
@@ -362,7 +370,7 @@ const port=[
   {k:'ship',n:'Yojee platform',co:'Yojee · 2023',d:'Delivery tracking from parcels to freight containers, with Codecov and Datadog wired in.',s:['React','React Native','Elixir']}
 ];
 document.getElementById('port').innerHTML=port.map(p=>
-  '<article class="card'+(p.lead?' lead':'')+'"><div class="art"><svg viewBox="0 0 160 120" role="img" aria-label="'+esc(p.n)+' illustration">'+art[p.k]+'</svg></div>'+
+  '<article class="card'+(p.lead||p.feature?' lead':'')+(p.feature?' feature':'')+'"><div class="art"><svg viewBox="0 0 160 120" role="img" aria-label="'+esc(p.n)+' illustration">'+art[p.k]+'</svg></div>'+
   '<div class="body"><span class="co">'+esc(p.co)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p>'+tags(p.s)+'</div></article>').join('');
 
 const skl=[
