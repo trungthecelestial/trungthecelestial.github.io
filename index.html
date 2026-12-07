@@ -396,5 +396,28 @@ const skl=[
 document.getElementById('skl').innerHTML=skl.map(g=>'<div><h3>'+esc(g[0])+'</h3><ul>'+g[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
 }
 </script>
+<script>
+// Visit and click counts through GoatCounter, which sets no cookies.
+// An empty code turns tracking off, and only the published site is counted.
+{
+const code='trungthecelestial';
+if(code&&location.hostname==='trungthecelestial.github.io'){
+  const s=document.createElement('script');
+  s.async=true;
+  s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://'+code+'.goatcounter.com/count';
+  document.head.appendChild(s);
+  const names={'mailto:':'email','www.linkedin.com/in/trung-the-celestial':'linkedin','github.com/trungthecelestial':'github-profile'};
+  const track=e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||e.button>1||a.getAttribute('href')[0]==='#'||!window.goatcounter?.count)return;
+    const name=a.hasAttribute('download')?'cv-download':names[a.protocol]||names[a.host+a.pathname]||a.host+a.pathname;
+    window.goatcounter.count({path:'click-'+name,title:'Click: '+name,event:true});
+  };
+  document.addEventListener('click',track);
+  document.addEventListener('auxclick',track);
+}
+}
+</script>
 </body>
 </html>
